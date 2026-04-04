@@ -1,0 +1,21 @@
+services:
+  - type: web
+    name: render-memray-example
+    runtime: python
+    plan: starter
+    buildCommand: uv sync --locked
+    startCommand: uv run --no-sync uvicorn app:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /
+    envVars:
+      - key: UV_VERSION
+        value: "0.7.12"
+      - key: MEMRAY_OUTPUT_DIR
+        value: /var/data/memray
+      - key: MEMRAY_MAX_ROWS
+        value: "750000"
+      - key: MEMRAY_PROFILE_TOKEN
+        generateValue: true
+    disk:
+      name: memray-data
+      mountPath: /var/data
+      sizeGB: 10
